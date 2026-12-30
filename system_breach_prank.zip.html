@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Breach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#05080b;color:#35ff78;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:22px}
+.panel{width:min(680px,100%);border:1px solid #1b7540;background:linear-gradient(145deg,#08140d,#05080b 65%);box-shadow:0 0 35px #13ff5a22;padding:24px;border-radius:12px}
+.top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #1b7540;padding-bottom:14px;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(28px,7vw,48px);margin:28px 0 8px;text-shadow:0 0 18px #35ff78}
+.sub{color:#9ac9a9;font-size:12px}.bar{height:8px;background:#13271a;border-radius:10px;overflow:hidden;margin:20px 0}.fill{height:100%;width:0;background:#35ff78;box-shadow:0 0 12px #35ff78;transition:width .4s}
+.log{min-height:220px;line-height:1.9;font-size:14px;color:#a8ffbf}.line{opacity:0;animation:show .25s forwards}@keyframes show{to{opacity:1}}
+.status{margin-top:18px;padding:12px;border:1px solid #35ff78;color:#35ff78;text-align:center;font-weight:bold;letter-spacing:2px;display:none}
+.note{font-size:10px;color:#64816d;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="panel">
+<div class="top"><span>● SYSTEM CONSOLE</span><span>SECURE LINK: ACTIVE</span></div>
+<h1>HACKING DEVICE...</h1>
+<div class="sub">Initializing remote diagnostic sequence</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="log" id="log"></div>
+<div class="status" id="status">SIMULATION COMPLETE ☠<br><br><span style="font-size:18px">TE MANDA SALUDOS<br><strong style="font-size:25px;letter-spacing:3px">z K i l l e R z</strong></span></div>
+<div class="note">VISUAL SIMULATION — NO DEVICE, FILES OR IP ADDRESS ARE ACCESSED.</div>
+</main>
+<script>
+const lines=[
+"> IP ADDRESS DETECTED",
+"> SCANNING DEVICE...",
+"> ACCESSING FILES...",
+"> BYPASSING SECURITY...",
+"> EXTRACTING DATA...",
+"> LOCATING USER...",
+"> FIREWALL BREACHED",
+"> ROOT ACCESS GRANTED"
+];
+let i=0;const log=document.getElementById('log'),fill=document.getElementById('fill');
+function step(){if(i<lines.length){const d=document.createElement('div');d.className='line';d.textContent=lines[i];log.appendChild(d);i++;fill.style.width=(i/lines.length*100)+'%';setTimeout(step,850)}else{document.getElementById('status').style.display='block';document.querySelector('h1').textContent='ACCESS GRANTED';}}
+setTimeout(step,500);
+</script>
+</body>
+</html>
